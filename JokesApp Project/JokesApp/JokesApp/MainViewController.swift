@@ -40,8 +40,7 @@ class MainViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        print("bg loaded: \(UIImage(named: "chuckBg1") != nil)")
-          print("logo loaded: \(UIImage(named: "chuckLogo") != nil)")
+
         setupView()
         addSubviews()
         setupConstraints()
