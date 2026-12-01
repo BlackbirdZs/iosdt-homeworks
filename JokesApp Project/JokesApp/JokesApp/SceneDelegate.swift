@@ -18,7 +18,25 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let scene = (scene as? UIWindowScene) else { return }
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = UINavigationController(rootViewController: ViewController())
+        
+        let mainVcNavController = UINavigationController(rootViewController: MainViewController())
+        mainVcNavController.tabBarItem.title = "Download jokes"
+        mainVcNavController.tabBarItem.image = UIImage(systemName: "square.and.arrow.down.fill")
+        mainVcNavController.tabBarItem.tag = 0
+        let sortedDateNavController = UINavigationController(rootViewController: SortedDateJokesTableViewController())
+        sortedDateNavController.tabBarItem.title = "Jokes by category"
+        sortedDateNavController.tabBarItem.image = UIImage(systemName: "line.3.horizontal.decrease.circle.fill")
+        sortedDateNavController.tabBarItem.tag = 1
+        let sortedCategoryNavController = UINavigationController(rootViewController: SortedCategoryJokesTableViewController())
+        sortedCategoryNavController.tabBarItem.title = " Jokes by date"
+        sortedCategoryNavController.tabBarItem.image = UIImage(systemName: "calendar.badge")
+        sortedCategoryNavController.tabBarItem.tag = 2
+
+        let tabBarController = UITabBarController()
+        tabBarController.viewControllers = [mainVcNavController, sortedDateNavController, sortedCategoryNavController]
+        tabBarController.selectedIndex = 0
+
+        window.rootViewController = UINavigationController(rootViewController: tabBarController)
         window.makeKeyAndVisible()
         self.window = window
     }
