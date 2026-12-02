@@ -13,7 +13,7 @@ struct JokeResponse: Codable {
     let categories: [String]?
 }
 
-class JokeService {
+struct JokeService {
     func fetchJoke(from url: URL, completion: @escaping (Result<Data, Error>) -> Void) {
         let task = URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
@@ -22,6 +22,7 @@ class JokeService {
             }
             if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode != 200 {
                 let error = NSError(domain: "NetworkError", code: httpResponse.statusCode, userInfo: nil)
+                completion(.failure(error))
                 return
             }
             guard let data = data else {
