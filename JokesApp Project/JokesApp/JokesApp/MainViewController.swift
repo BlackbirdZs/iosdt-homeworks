@@ -8,7 +8,8 @@
 import UIKit
 
 class MainViewController: UIViewController {
-    let service = JokeService()
+    private let service = JokeService()
+    private let jokeManager = JokeManager()
 
     private lazy var chuckLogo: UIImageView = {
         let chuckLogo = UIImageView()
@@ -55,7 +56,7 @@ class MainViewController: UIViewController {
         downloadButton.layer.borderWidth = 1
         downloadButton.layer.borderColor = UIColor.white.cgColor
         downloadButton.addTarget(self, action: #selector(downloadButtonTapped), for: .touchUpInside)
-        
+
         guard let pinkPixel = UIImage(named: "pinkPixel") else {
             return downloadButton
         }
@@ -121,28 +122,16 @@ class MainViewController: UIViewController {
     }
 
     @objc func downloadButtonTapped() {
-        fetchJokeData()
-    }
-
-    func fetchJokeData() {
-        guard let url = URL(string: "https://api.chucknorris.io/jokes/random") else { return }
-        let decoder = JSONDecoder()
-        service.fetchJoke(from: url) { result in
+        jokeManager.fetchJokeData { [weak self] result in
             switch result {
-            case let .success(data):
-                if let jokeResponse = try? decoder.decode(JokeResponse.self, from: data) {
-                    DispatchQueue.main.async {
-                        self.jokeLabel.text = jokeResponse.value
-                    }
-                }
+            case let .success(text):
+                self?.jokeLabel.text = text
             case let .failure(error):
-                DispatchQueue.main.async {
-                    self.jokeLabel.text = "Error: \(error.localizedDescription)"
-                }
+                self?.jokeLabel.text = "Error no jokes here: \(error.localizedDescription)"
             }
         }
     }
-    
+
     private func imageWithAlpha(_ image: UIImage, alpha: CGFloat) -> UIImage {
         let renderer = UIGraphicsImageRenderer(size: image.size)
 
