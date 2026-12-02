@@ -22,12 +22,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         mainVcNavController.tabBarItem.image = UIImage(systemName: "square.and.arrow.down.fill")
         mainVcNavController.tabBarItem.tag = 0
         let sortedDateNavController = UINavigationController(rootViewController: SortedDateJokesTableViewController())
-        sortedDateNavController.tabBarItem.title = "Jokes by category"
-        sortedDateNavController.tabBarItem.image = UIImage(systemName: "line.3.horizontal.decrease.circle.fill")
+        sortedDateNavController.tabBarItem.title = "Jokes by date"
+        sortedDateNavController.tabBarItem.image = UIImage(systemName: "calendar.badge")
         sortedDateNavController.tabBarItem.tag = 1
         let sortedCategoryNavController = UINavigationController(rootViewController: SortedCategoryJokesTableViewController())
-        sortedCategoryNavController.tabBarItem.title = " Jokes by date"
-        sortedCategoryNavController.tabBarItem.image = UIImage(systemName: "calendar.badge")
+        sortedCategoryNavController.tabBarItem.title = "Jokes by category"
+        sortedCategoryNavController.tabBarItem.image = UIImage(systemName: "line.3.horizontal.decrease.circle.fill")
         sortedCategoryNavController.tabBarItem.tag = 2
 
         let tabBarController = UITabBarController()

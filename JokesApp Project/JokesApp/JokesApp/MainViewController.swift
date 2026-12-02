@@ -63,7 +63,7 @@ class MainViewController: UIViewController {
             chuckLogo.topAnchor.constraint(equalTo: view.topAnchor, constant: 90),
             chuckLogo.widthAnchor.constraint(equalToConstant: 100),
             chuckLogo.heightAnchor.constraint(equalToConstant: 80),
-    
+
             chuckBackground.topAnchor.constraint(equalTo: view.topAnchor),
             chuckBackground.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             chuckBackground.leadingAnchor.constraint(equalTo: view.leadingAnchor),
