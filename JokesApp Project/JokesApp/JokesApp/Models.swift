@@ -17,5 +17,5 @@ class Joke: Object {
     @Persisted(primaryKey: true) var id: String = ""
     @Persisted var text: String = ""
     @Persisted var category: Category?
-    @Persisted var created: Date = Date()
+    @Persisted var createdAt: Date = Date()
 }

@@ -54,13 +54,14 @@ class MainViewController: UIViewController {
         downloadButton.setTitleColor(UIColor.white, for: .normal)
         downloadButton.layer.cornerRadius = 25
         downloadButton.layer.borderWidth = 1
+        downloadButton.backgroundColor = .black
         downloadButton.layer.borderColor = UIColor.white.cgColor
         downloadButton.addTarget(self, action: #selector(downloadButtonTapped), for: .touchUpInside)
 
         guard let pinkPixel = UIImage(named: "pinkPixel") else {
             return downloadButton
         }
-        let dimmedPinkPixel = imageWithAlpha(pinkPixel, alpha: 0.7)
+        let dimmedPinkPixel = imageWithAlpha(pinkPixel, alpha: 0.8)
         downloadButton.setBackgroundImage(pinkPixel, for: .normal)
         downloadButton.setBackgroundImage(dimmedPinkPixel, for: .highlighted)
         downloadButton.setBackgroundImage(dimmedPinkPixel, for: .selected)

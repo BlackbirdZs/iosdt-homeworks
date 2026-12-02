@@ -10,8 +10,9 @@ import Foundation
 import RealmSwift
 
 class JokeManager {
-    let service = JokeService()
-
+    var service = JokeService()
+    var jokes = [Joke]()
+    
     func fetchJokeData(completion: @escaping (Result<String, Error>) -> Void) {
         guard let url = URL(string: "https://api.chucknorris.io/jokes/random") else { return }
         let decoder = JSONDecoder()
@@ -20,7 +21,9 @@ class JokeManager {
             case let .success(data):
                 if let jokeResponse = try? decoder.decode(JokeResponse.self, from: data) {
                     self.saveJoke(jokeResponse)
-                    completion(.success(jokeResponse.value))
+                    DispatchQueue.main.async {
+                        completion(.success(jokeResponse.value))
+                    }
                 } else {
                     completion(.failure(NSError(domain: "Parsing", code: -1, userInfo: nil)))
                 }
@@ -40,7 +43,7 @@ class JokeManager {
             let joke = Joke()
             joke.id = response.id
             joke.text = response.value
-            joke.created = Date()
+            joke.createdAt = Date()
             if let categories = response.categories {
                 for catName in categories {
                     let category = realm.object(ofType: Category.self, forPrimaryKey: catName) ?? Category()
@@ -50,6 +53,18 @@ class JokeManager {
                 }
             }
             realm.add(joke, update: .modified)
+        }
+    }
+
+    func fetchJokesFromRealm() -> [Joke] {
+        guard let realm = try? Realm() else { return [] }
+        return Array(realm.objects(Joke.self))
+    }
+
+    func deleteJoke(index: Int) {
+        guard let realm = try? Realm() else { return }
+        try? realm.write {
+            realm.delete(jokes[index])
         }
     }
 }
