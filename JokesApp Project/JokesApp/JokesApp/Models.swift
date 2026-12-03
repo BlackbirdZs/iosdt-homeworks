@@ -9,13 +9,19 @@ import Foundation
 import RealmSwift
 
 class Category: Object {
-    @Persisted(primaryKey: true) var name: String = ""
+    @Persisted var id: String = ""
     @Persisted var jokes: List<Joke>
+    override nonisolated static func primaryKey() -> String? {
+        return "id"
+    }
 }
 
 class Joke: Object {
-    @Persisted(primaryKey: true) var id: String = ""
+    @Persisted var id: String = ""
     @Persisted var text: String = ""
     @Persisted var category: Category?
-    @Persisted var createdAt: Date = Date()
+    @Persisted var created: Date = Date()
+    override nonisolated static func primaryKey() -> String? {
+        return "id"
+    }
 }

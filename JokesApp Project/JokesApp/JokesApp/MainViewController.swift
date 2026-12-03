@@ -5,6 +5,8 @@
 //  Created by Anton Kruglov on 01.12.2026.
 //
 
+internal import Realm
+import RealmSwift
 import UIKit
 
 class MainViewController: UIViewController {
@@ -76,7 +78,6 @@ class MainViewController: UIViewController {
         setupView()
         addSubviews()
         setupConstraints()
-        // Do any additional setup after loading the view.
     }
 
     func setupView() {
