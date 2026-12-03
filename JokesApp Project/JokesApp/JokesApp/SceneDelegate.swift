@@ -5,20 +5,44 @@
 //  Created by Anton Kruglov on 01.12.2026.
 //
 
+import RealmSwift
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-
     var window: UIWindow?
 
-
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+
+
+        let config = Realm.Configuration(
+            schemaVersion: 1,
+            migrationBlock: { migration, oldSchemaVersion in
+            }
+        )
+        Realm.Configuration.defaultConfiguration = config
+
         guard let scene = (scene as? UIWindowScene) else { return }
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = UINavigationController(rootViewController: ViewController())
+
+        let mainVcNavController = UINavigationController(rootViewController: MainViewController())
+        mainVcNavController.tabBarItem.title = "Download jokes"
+        mainVcNavController.tabBarItem.image = UIImage(systemName: "square.and.arrow.down.fill")
+        mainVcNavController.tabBarItem.tag = 0
+        let sortedDateNavController = UINavigationController(rootViewController: SortedDateJokesTableViewController())
+        sortedDateNavController.tabBarItem.title = "Jokes by date"
+        sortedDateNavController.tabBarItem.image = UIImage(systemName: "calendar.badge")
+        sortedDateNavController.tabBarItem.tag = 1
+        let sortedCategoryNavController = UINavigationController(rootViewController: SortedCategoryJokesTableViewController())
+        sortedCategoryNavController.tabBarItem.title = "Jokes by category"
+        sortedCategoryNavController.tabBarItem.image = UIImage(systemName: "line.3.horizontal.decrease.circle.fill")
+        sortedCategoryNavController.tabBarItem.tag = 2
+
+        let tabBarController = UITabBarController()
+        tabBarController.viewControllers = [mainVcNavController, sortedDateNavController, sortedCategoryNavController]
+        tabBarController.selectedIndex = 0
+        tabBarController.tabBar.tintColor = .systemPink
+
+        window.rootViewController = UINavigationController(rootViewController: tabBarController)
         window.makeKeyAndVisible()
         self.window = window
     }
@@ -50,7 +74,4 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
     }
-
-
 }
-
