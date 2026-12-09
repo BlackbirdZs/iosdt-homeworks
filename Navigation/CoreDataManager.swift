@@ -12,7 +12,7 @@ final class CoreDataManager {
     static let shared = CoreDataManager()
 
     private lazy var persistentContainer: NSPersistentContainer = {
-        let container = NSPersistentContainer(name: "likedPostManager")
+        let container = NSPersistentContainer(name: "LikedPostModel")
         container.loadPersistentStores(completionHandler: { _, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
@@ -29,9 +29,8 @@ final class CoreDataManager {
     func savePost(_ post: FeedPost) {
         let likedPost = LikedPost(context: persistentContainer.viewContext)
         let context = likedPost.managedObjectContext
-        likedPost.postId = UUID().uuidString
+        likedPost.postId = "\(post.author)_\(post.description)"
         likedPost.author = post.author
-        likedPost.imageName = post.image
         likedPost.text = post.description
         likedPost.imageName = post.image
         likedPost.likes = Int64(post.likes)
