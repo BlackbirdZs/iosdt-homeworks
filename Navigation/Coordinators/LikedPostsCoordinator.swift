@@ -23,7 +23,7 @@ class LikedPostsCoordinator: Coordinator {
         likedVc.coordinator = self
         navigationController.pushViewController(likedVc, animated: false)
     }
-    
+
 //
 //    func openPost(_ post: Post) {
 //        let postVc = PostViewController()

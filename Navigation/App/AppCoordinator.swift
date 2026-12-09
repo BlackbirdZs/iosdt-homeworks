@@ -35,7 +35,6 @@ class AppCoordinator: Coordinator {
         profileCoordinator.parentCoordinator = self
         childCoordinators.append(profileCoordinator)
         profileCoordinator.start()
-
         profileNavigationController.tabBarItem.title = "Profile"
         profileNavigationController.tabBarItem.tag = 1
         profileNavigationController.tabBarItem.image = UIImage(systemName: "figure")
@@ -47,7 +46,7 @@ class AppCoordinator: Coordinator {
         loginNavigationController.tabBarItem.title = "Login"
         loginNavigationController.tabBarItem.tag = 2
         loginNavigationController.tabBarItem.image = UIImage(systemName: "person.crop.rectangle.stack")
-        
+
         let likedPostsCoordinator = LikedPostsCoordinator(navigationController: likedPostsNavigationController)
         likedPostsCoordinator.parentCoordinator = self
         likedPostsCoordinator.start()
