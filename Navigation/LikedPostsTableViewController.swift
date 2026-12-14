@@ -30,13 +30,13 @@ class LikedPostsTableViewController: UITableViewController {
     func setupButtons() {
         let filterButton = UIBarButtonItem(image: UIImage(systemName: "line.3.horizontal.decrease"), style: .plain, target: self, action: #selector(filterTapped))
         
-        let refreshFilterButton = UIBarButtonItem(image: UIImage(systemName: "arrow.triangleheight.decrease"), style: .plain, target: self, action: #selector(refreshTapped))
-
+        let refreshFilterButton = UIBarButtonItem(image: UIImage(systemName: "arrow.trianglehead.clockwise.rotate.90"), style: .plain, target: self, action: #selector(refreshTapped))
+        
         navigationItem.rightBarButtonItems = [filterButton, refreshFilterButton]
     }
-    
+
     @objc func filterTapped() {
-        let alert = UIAlertController(title: "Filtered by author", message: nil, preferredStyle: .alert)
+        let alert = UIAlertController(title: "Filter posts by author in the field below", message: nil, preferredStyle: .alert)
         alert.addTextField { textField in
             textField.placeholder = "Enter author name"
         }
@@ -91,7 +91,7 @@ class LikedPostsTableViewController: UITableViewController {
         return true
     }
 
-    override func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let deleteAction = UIContextualAction(style: .destructive, title: "Delete post") { [weak self ] _, _, completion in
             guard let self = self else { return }
             let postToDelete = self.likedPosts[indexPath.row]

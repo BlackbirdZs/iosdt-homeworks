@@ -7,9 +7,17 @@
 
 import CoreData
 import Foundation
+import UIKit
+
+//Some optimization done to the data manager:
+//1. Index in liked post model was added to Author attribute to filter by author faster
+//2. Data save processs was moved to backgroundContexr (UI will not be blocked)
+//3. automaticallyMergesChangesFromParent = true was implemented to refresh viewContext automatically
+//4. Double post check implemented by checking postId before saving the post
 
 final class CoreDataManager {
     static let shared = CoreDataManager()
+    var doublePost: (() -> Void)?
 
     private lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "LikedPostModel")
@@ -18,6 +26,7 @@ final class CoreDataManager {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
+        container.viewContext.automaticallyMergesChangesFromParent = true
         return container
     }()
 
@@ -30,15 +39,23 @@ final class CoreDataManager {
     }
 
     func savePost(_ post: FeedPost) {
-        let likedPost = LikedPost(context: persistentContainer.viewContext)
-        let context = likedPost.managedObjectContext
-        likedPost.postId = "\(post.author)_\(post.description)"
+        let context = persistentContainer.viewContext
+        let request = LikedPost.fetchRequest()
+        let postId = "\(post.author)_\(post.description)"
+        request.predicate = NSPredicate(format: "postId == %@", postId)
+        let existingPost = try? context.fetch(request)
+        if existingPost?.isEmpty == false {
+            self.doublePost?()
+           return
+        }
+        let likedPost = LikedPost(context: context)
+        likedPost.postId = postId
         likedPost.author = post.author
         likedPost.text = post.description
         likedPost.imageName = post.image
         likedPost.likes = Int64(post.likes)
         likedPost.views = Int64(post.views)
-        try? context?.save()
+        try? context.save()
     }
 
     func deleteLikedPost(post: LikedPost) {
@@ -48,9 +65,20 @@ final class CoreDataManager {
     }
     
     func savePostInBackground(_ post: FeedPost, completion: @escaping () -> Void) {
+        let postId = "\(post.author)_\(post.description)"
         persistentContainer.performBackgroundTask { context in
+            let request = LikedPost.fetchRequest()
+            request.predicate = NSPredicate(format: "postId == %@", postId)
+            let existingPost = try? context.fetch(request)
+            if existingPost?.isEmpty == false {
+                DispatchQueue.main.async {
+                    self.doublePost?()
+                    completion()
+                }
+               return
+            }
             let likedPost = LikedPost(context: context)
-            likedPost.postId = "\(post.author)_\(post.description)"
+            likedPost.postId = postId
             likedPost.author = post.author
             likedPost.text = post.description
             likedPost.imageName = post.image
