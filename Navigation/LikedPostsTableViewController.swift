@@ -16,6 +16,7 @@ class LikedPostsTableViewController: UITableViewController {
         super.viewDidLoad()
 
         setupView()
+        setupButtons()
     }
 
     // MARK: - Table view data source
@@ -24,6 +25,36 @@ class LikedPostsTableViewController: UITableViewController {
         view.backgroundColor = .systemBackground
         title = "Liked posts"
         tableView.register(PostTableViewCell.self, forCellReuseIdentifier: "likedCell")
+    }
+    
+    func setupButtons() {
+        let filterButton = UIBarButtonItem(image: UIImage(systemName: "line.3.horizontal.decrease"), style: .plain, target: self, action: #selector(filterTapped))
+        
+        let refreshFilterButton = UIBarButtonItem(image: UIImage(systemName: "arrow.triangleheight.decrease"), style: .plain, target: self, action: #selector(refreshTapped))
+
+        navigationItem.rightBarButtonItems = [filterButton, refreshFilterButton]
+    }
+    
+    @objc func filterTapped() {
+        let alert = UIAlertController(title: "Filtered by author", message: nil, preferredStyle: .alert)
+        alert.addTextField { textField in
+            textField.placeholder = "Enter author name"
+        }
+        let applyFilterAction = UIAlertAction(title: "Apply", style: .default) { [weak self] _ in
+            guard let author = alert.textFields?.first?.text, !author.isEmpty else { return }
+            self?.likedPosts = CoreDataManager.shared.fetchLikedPost(author: author)
+            self?.tableView.reloadData()
+        }
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        
+        alert.addAction(applyFilterAction)
+        alert.addAction(cancelAction)
+        present(alert,animated: true)
+    }
+    
+    @objc func refreshTapped() {
+        likedPosts = CoreDataManager.shared.fetchLikedPost(author: nil)
+        tableView.reloadData()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -60,16 +91,16 @@ class LikedPostsTableViewController: UITableViewController {
         return true
     }
 
-    // Override to support editing the table view.
-    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        if editingStyle == .delete {
-            let post = likedPosts[indexPath.row]
-            CoreDataManager.shared.deleteLikedPost(post: post)
-            likedPosts.remove(at: indexPath.row)
+    override func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete post") { [weak self ] _, _, completion in
+            guard let self = self else { return }
+            let postToDelete = self.likedPosts[indexPath.row]
+            CoreDataManager.shared.deleteLikedPost(post: postToDelete)
+            self.likedPosts.remove(at: indexPath.row)
             tableView.deleteRows(at: [indexPath], with: .fade)
-        } else if editingStyle == .insert {
-            // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
+            completion(true)
         }
+        return UISwipeActionsConfiguration(actions: [deleteAction])
     }
 
     /*

@@ -21,8 +21,11 @@ final class CoreDataManager {
         return container
     }()
 
-    func fetchLikedPost() -> [LikedPost] {
+    func fetchLikedPost(author: String? = nil) -> [LikedPost] {
         let request = LikedPost.fetchRequest()
+        if let author = author, !author.isEmpty {
+            request.predicate = NSPredicate(format: "author == %@", author)
+        }
         return (try? persistentContainer.viewContext.fetch(request)) ?? []
     }
 
@@ -42,5 +45,21 @@ final class CoreDataManager {
         let context = post.managedObjectContext
         context?.delete(post)
         try? context?.save()
+    }
+    
+    func savePostInBackground(_ post: FeedPost, completion: @escaping () -> Void) {
+        persistentContainer.performBackgroundTask { context in
+            let likedPost = LikedPost(context: context)
+            likedPost.postId = "\(post.author)_\(post.description)"
+            likedPost.author = post.author
+            likedPost.text = post.description
+            likedPost.imageName = post.image
+            likedPost.likes = Int64(post.likes)
+            likedPost.views = Int64(post.views)
+            try? context.save()
+            DispatchQueue.main.async {
+                completion()
+            }
+        }
     }
 }
