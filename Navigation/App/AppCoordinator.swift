@@ -13,6 +13,7 @@ class AppCoordinator: Coordinator {
     var navigationController: UINavigationController
     var profileNavigationController = UINavigationController()
     var loginNavigationController = UINavigationController()
+    var likedPostsNavigationController = UINavigationController()
     var window: UIWindow
     var tabBarController = UITabBarController()
 
@@ -26,24 +27,34 @@ class AppCoordinator: Coordinator {
         feedCoordinator.parentCoordinator = self
         childCoordinators.append(feedCoordinator)
         feedCoordinator.start()
-        navigationController.tabBarItem = UITabBarItem(tabBarSystemItem: .more, tag: 0)
+        navigationController.tabBarItem.title = "Feed"
+        navigationController.tabBarItem.tag = 0
         navigationController.tabBarItem.image = UIImage(systemName: "square.fill.text.grid.1x2")
 
         let profileCoordinator = ProfileCoordinator(navigationController: profileNavigationController)
         profileCoordinator.parentCoordinator = self
         childCoordinators.append(profileCoordinator)
         profileCoordinator.start()
-        profileNavigationController.tabBarItem = UITabBarItem(tabBarSystemItem: .topRated, tag: 1)
+        profileNavigationController.tabBarItem.title = "Profile"
+        profileNavigationController.tabBarItem.tag = 1
         profileNavigationController.tabBarItem.image = UIImage(systemName: "figure")
 
         let loginCoordinator = LoginCoordinator(navigationController: loginNavigationController)
         loginCoordinator.parentCoordinator = self
         childCoordinators.append(loginCoordinator)
         loginCoordinator.start()
-        loginNavigationController.tabBarItem = UITabBarItem(tabBarSystemItem: .featured, tag: 2)
+        loginNavigationController.tabBarItem.title = "Login"
+        loginNavigationController.tabBarItem.tag = 2
         loginNavigationController.tabBarItem.image = UIImage(systemName: "person.crop.rectangle.stack")
 
-        tabBarController.viewControllers = [navigationController, profileNavigationController, loginNavigationController]
+        let likedPostsCoordinator = LikedPostsCoordinator(navigationController: likedPostsNavigationController)
+        likedPostsCoordinator.parentCoordinator = self
+        likedPostsCoordinator.start()
+        likedPostsNavigationController.tabBarItem.title = "Liked Posts"
+        likedPostsNavigationController.tabBarItem.tag = 3
+        likedPostsNavigationController.tabBarItem.image = UIImage(systemName: "heart.fill")
+
+        tabBarController.viewControllers = [navigationController, profileNavigationController, loginNavigationController, likedPostsNavigationController]
         tabBarController.selectedIndex = 2
         window.rootViewController = tabBarController
         window.makeKeyAndVisible()

@@ -5,6 +5,7 @@
 //  Created by Anton Kruglov on 01.09.2026.
 //
 
+import CoreData
 import Foundation
 import UIKit
 
@@ -22,6 +23,8 @@ class PostTableViewCell: UITableViewCell {
         setupConstraints()
     }
 
+    var onLike: (() -> Void)?
+
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
@@ -33,6 +36,8 @@ class PostTableViewCell: UITableViewCell {
         isSelected = false
         isHighlighted = false
     }
+
+    var post: FeedPost?
 
     private lazy var aboveLabel: UILabel = {
         let aboveLabel = UILabel()
@@ -110,12 +115,26 @@ class PostTableViewCell: UITableViewCell {
         ])
     }
 
+    private var postTapped: UIGestureRecognizer {
+        let postTap = UITapGestureRecognizer(target: self, action: #selector(didTapPost))
+        postTap.numberOfTapsRequired = 2
+        return postTap
+    }
+
+    @objc func didTapPost() {
+        guard let post = post else { return }
+        CoreDataManager.shared.savePost(post)
+        onLike?()
+    }
+
     private func tuneView() {
         contentView.backgroundColor = .white
         accessoryType = .none
+        contentView.addGestureRecognizer(postTapped)
     }
 
     func configure(with post: FeedPost) {
+        self.post = post
         aboveLabel.text = post.author
         imageField.image = UIImage(named: post.image)
         descriptionField.text = post.description

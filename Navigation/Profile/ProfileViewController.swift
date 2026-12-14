@@ -288,6 +288,19 @@ extension ProfileViewController: UITableViewDataSource {
             }
             let post = posts[indexPath.row]
             cell.configure(with: post)
+            cell.onLike = { [ weak self ] in
+                    let alert = UIAlertController(
+                        title: "You liked that post!",
+                        message: "Check the Liked posts tab",
+                        preferredStyle: .alert
+                    )
+                    let doneAction = UIAlertAction(
+                        title: "Done",
+                        style: .default
+                    )
+                    alert.addAction(doneAction)
+                   self?.present(alert, animated: true)
+            }
             return cell
         } else if indexPath.section == 0 {
             guard let photosCell = tableView.dequeueReusableCell(withIdentifier: "Photos cell", for: indexPath
