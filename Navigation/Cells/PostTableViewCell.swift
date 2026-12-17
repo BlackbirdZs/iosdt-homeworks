@@ -123,8 +123,11 @@ class PostTableViewCell: UITableViewCell {
 
     @objc func didTapPost() {
         guard let post = post else { return }
-        CoreDataManager.shared.savePost(post)
-        onLike?()
+        CoreDataManager.shared.savePostInBackground(post) { [weak self] in
+            DispatchQueue.main.async {
+                self?.onLike?()
+            }
+        }
     }
 
     private func tuneView() {

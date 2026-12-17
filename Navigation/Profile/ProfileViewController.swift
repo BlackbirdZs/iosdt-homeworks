@@ -226,9 +226,9 @@ class ProfileViewController: UIViewController {
         tableView.dataSource = self
     }
 
-    private func showAlert(message: String) {
+    private func showAlert(message: String, title: String?) {
         let alert = UIAlertController(
-            title: "Attention",
+            title: title,
             message: message,
             preferredStyle: .alert
         )
@@ -254,7 +254,7 @@ class ProfileViewController: UIViewController {
                 if counter <= 0 {
                     self.timer?.invalidate()
                     self.timer = nil
-                    showAlert(message: "You spent whole one minute! Take care of your eyes!")
+                    showAlert(message: "You spent whole one minute! Take care of your eyes!", title: "Attention!")
                 }
             }
         )
@@ -300,6 +300,19 @@ extension ProfileViewController: UITableViewDataSource {
                     )
                     alert.addAction(doneAction)
                    self?.present(alert, animated: true)
+            }
+            CoreDataManager.shared.doublePost = { [ weak self ] in
+                let alert = UIAlertController(
+                    title: "Attention",
+                    message: "Post already liked!",
+                    preferredStyle: .alert
+                )
+                let doneAction = UIAlertAction(
+                    title: "Done",
+                    style: .default
+                )
+                alert.addAction(doneAction)
+               self?.present(alert, animated: true)
             }
             return cell
         } else if indexPath.section == 0 {
@@ -361,6 +374,7 @@ extension ProfileViewController: UITableViewDelegate {
             }
         }
     }
+    
 }
 
 // Objective 1:
