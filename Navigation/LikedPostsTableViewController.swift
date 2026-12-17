@@ -11,12 +11,38 @@ import UIKit
 class LikedPostsTableViewController: UITableViewController {
     weak var coordinator: LikedPostsCoordinator?
     var likedPosts: [LikedPost] = []
+    
+    lazy var fetchResultController: NSFetchedResultsController<LikedPost> = {
+        let request: NSFetchRequest<LikedPost> = LikedPost.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "author", ascending: true)]
+    
+        let fetchResultController = NSFetchedResultsController(
+            fetchRequest: request,
+            managedObjectContext: CoreDataManager.shared.viewContext,
+            sectionNameKeyPath: nil,
+            cacheName: nil
+        )
+        return fetchResultController
+    }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         setupView()
         setupButtons()
+        setupDelegate()
+        
+        do {
+            try fetchResultController.performFetch()
+            tableView.reloadData()
+        } catch {
+            print("Error \(error.localizedDescription)")
+        }
+    }
+
+    func setupDelegate() {
+        fetchResultController.delegate = self
+        try? fetchResultController.performFetch()
     }
 
     // MARK: - Table view data source
@@ -127,4 +153,8 @@ class LikedPostsTableViewController: UITableViewController {
          // Pass the selected object to the new view controller.
      }
      */
+}
+
+extension LikedPostsTableViewController: NSFetchedResultsControllerDelegate {
+    
 }

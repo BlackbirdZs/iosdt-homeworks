@@ -18,6 +18,10 @@ import UIKit
 final class CoreDataManager {
     static let shared = CoreDataManager()
     var doublePost: (() -> Void)?
+    
+    var viewContext: NSManagedObjectContext {
+        return persistentContainer.viewContext
+    }
 
     private lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "LikedPostModel")
