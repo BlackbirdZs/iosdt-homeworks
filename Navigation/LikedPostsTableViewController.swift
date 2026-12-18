@@ -10,13 +10,40 @@ import UIKit
 
 class LikedPostsTableViewController: UITableViewController {
     weak var coordinator: LikedPostsCoordinator?
-    var likedPosts: [LikedPost] = []
+
+    lazy var fetchResultController: NSFetchedResultsController<LikedPost> = {
+        let request: NSFetchRequest<LikedPost> = LikedPost.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "author", ascending: true)]
+
+        let fetchResultController = NSFetchedResultsController(
+            fetchRequest: request,
+            managedObjectContext: CoreDataManager.shared.viewContext,
+            sectionNameKeyPath: nil,
+            cacheName: nil
+        )
+        return fetchResultController
+    }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         setupView()
         setupButtons()
+        setupDelegate()
+        fetchResult()
+    }
+
+    func setupDelegate() {
+        fetchResultController.delegate = self
+    }
+
+    func fetchResult() {
+        do {
+            try fetchResultController.performFetch()
+            tableView.reloadData()
+        } catch {
+            print("Error \(error.localizedDescription)")
+        }
     }
 
     // MARK: - Table view data source
@@ -26,12 +53,12 @@ class LikedPostsTableViewController: UITableViewController {
         title = "Liked posts"
         tableView.register(PostTableViewCell.self, forCellReuseIdentifier: "likedCell")
     }
-    
+
     func setupButtons() {
         let filterButton = UIBarButtonItem(image: UIImage(systemName: "line.3.horizontal.decrease"), style: .plain, target: self, action: #selector(filterTapped))
-        
+
         let refreshFilterButton = UIBarButtonItem(image: UIImage(systemName: "arrow.trianglehead.clockwise.rotate.90"), style: .plain, target: self, action: #selector(refreshTapped))
-        
+
         navigationItem.rightBarButtonItems = [filterButton, refreshFilterButton]
     }
 
@@ -42,37 +69,45 @@ class LikedPostsTableViewController: UITableViewController {
         }
         let applyFilterAction = UIAlertAction(title: "Apply", style: .default) { [weak self] _ in
             guard let author = alert.textFields?.first?.text, !author.isEmpty else { return }
-            self?.likedPosts = CoreDataManager.shared.fetchLikedPost(author: author)
-            self?.tableView.reloadData()
+            self?.updateFechRequest(author: author)
         }
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
-        
+
         alert.addAction(applyFilterAction)
         alert.addAction(cancelAction)
-        present(alert,animated: true)
+        present(alert, animated: true)
     }
     
-    @objc func refreshTapped() {
-        likedPosts = CoreDataManager.shared.fetchLikedPost(author: nil)
-        tableView.reloadData()
+    func updateFechRequest(author: String?) {
+        let request: NSFetchRequest<LikedPost> = LikedPost.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "author", ascending: true)]
+        if let author = author, !author.isEmpty {
+            request.predicate = NSPredicate(format: "author == %@", author)
+        }
+        fetchResultController = NSFetchedResultsController(
+            fetchRequest: request,
+            managedObjectContext: CoreDataManager.shared.viewContext,
+            sectionNameKeyPath: nil,
+            cacheName: nil
+        )
+        fetchResultController.delegate = self
+        fetchResult()
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        likedPosts = CoreDataManager.shared.fetchLikedPost()
-        tableView.reloadData()
+    @objc func refreshTapped() {
+        updateFechRequest(author: nil)
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return likedPosts.count
+        return fetchResultController.sections?[section].numberOfObjects ?? 0
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "likedCell", for: indexPath) as? PostTableViewCell else {
             fatalError("Could not dequeue cell")
         }
-        let likedPost = likedPosts[indexPath.row]
+        let likedPost = fetchResultController.object(at: indexPath)
         let feedPost = FeedPost(
             author: likedPost.author ?? "",
             description: likedPost.text ?? "",
@@ -92,12 +127,10 @@ class LikedPostsTableViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let deleteAction = UIContextualAction(style: .destructive, title: "Delete post") { [weak self ] _, _, completion in
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete post") { [weak self] _, _, completion in
             guard let self = self else { return }
-            let postToDelete = self.likedPosts[indexPath.row]
+            let postToDelete = self.fetchResultController.object(at: indexPath)
             CoreDataManager.shared.deleteLikedPost(post: postToDelete)
-            self.likedPosts.remove(at: indexPath.row)
-            tableView.deleteRows(at: [indexPath], with: .fade)
             completion(true)
         }
         return UISwipeActionsConfiguration(actions: [deleteAction])
@@ -127,4 +160,22 @@ class LikedPostsTableViewController: UITableViewController {
          // Pass the selected object to the new view controller.
      }
      */
+}
+
+extension LikedPostsTableViewController: NSFetchedResultsControllerDelegate {
+    func controller(_ controller: NSFetchedResultsController<any NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
+        switch type {
+        case .insert:
+            tableView.insertRows(at: [newIndexPath!], with: .automatic)
+        case .delete:
+            tableView.deleteRows(at: [indexPath!], with: .automatic)
+        case .move:
+            tableView.deleteRows(at: [indexPath!], with: .automatic)
+            tableView.insertRows(at: [newIndexPath!], with: .automatic)
+        case .update:
+            tableView.reloadRows(at: [indexPath!], with: .automatic)
+        @unknown default:
+            break
+        }
+    }
 }
