@@ -17,6 +17,12 @@
       "version": {
         "version": "20.0.6",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/evgenyneu/keychain-swift.git",
+      "version": {
+        "up-to-next-major-version": "24.0.0",
+      },
     },
   ],
   "files": [
@@ -55,6 +61,10 @@
       ],
       "package-product-members": [
         {
+          "package": "keychain-swift",
+          "product-name": "KeychainSwift",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "realm-swift",
           "product-name": "RealmSwift",
           "build-phase": { "build-phase": "frameworks" },

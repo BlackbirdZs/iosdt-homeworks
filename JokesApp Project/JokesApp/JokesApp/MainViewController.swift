@@ -24,8 +24,8 @@ class MainViewController: UIViewController {
     private lazy var chuckBackground: UIImageView = {
         let chuckBackground = UIImageView()
         chuckBackground.translatesAutoresizingMaskIntoConstraints = false
-        chuckBackground.image = UIImage(named: "chuckBg1")
         chuckBackground.clipsToBounds = true
+        chuckBackground.image = UIImage(named: "ChuckBg1")
         chuckBackground.contentMode = .scaleAspectFill
 
         return chuckBackground

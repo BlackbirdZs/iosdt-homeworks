@@ -12,10 +12,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-
-
+        
+        let key = EncryptionKeyManager.shared.getAndCreateKey()
+    
         let config = Realm.Configuration(
-            schemaVersion: 1,
+            encryptionKey: key, schemaVersion: 1,
             migrationBlock: { migration, oldSchemaVersion in
             }
         )
