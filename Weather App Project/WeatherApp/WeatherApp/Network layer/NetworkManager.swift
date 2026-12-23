@@ -17,6 +17,7 @@ import Foundation
         case serverError
         case parsingError
         case cityNotFound
+        case invalidUrl
     }
 
     struct CityCodable: Codable {
@@ -46,44 +47,85 @@ import Foundation
     
 final class NetworkManagerImplementation: NetworkManager {
     func getWeather(lon: Double, lat: Double, completion: @escaping (Result<WeatherList, NetworkError>) -> Void) {
-        guard let url = URL(string: "https://api.openweathermap.org/data/2.5/forecast?lat=\(lat)&lon=\(lon)&appid=\(ApiKeys.apiKey)") else { return }
+        guard let url = URL(string: "https://api.openweathermap.org/data/2.5/forecast?lat=\(lat)&lon=\(lon)&appid=\(ApiKeys.apiKey)") else {
+            DispatchQueue.main.async {
+                completion(.failure(.invalidUrl))
+            }
+            return
+        }
         URLSession.shared.dataTask(with: url) { (data, response, error) in
             if error != nil {
-                completion(.failure(.serverError))
+                DispatchQueue.main.async {
+                    completion(.failure(.serverError))
+                }
+                return
+            }
+            if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode != 200 {
+                DispatchQueue.main.async {
+                    completion(.failure(.serverError))
+                }
                 return
             }
             guard let data else {
-                completion(.failure(.noData))
+                DispatchQueue.main.async {
+                    completion(.failure(.noData))
+                }
                 return
             }
             do {
                 let weatherList = try JSONDecoder().decode(WeatherList.self, from: data)
+                DispatchQueue.main.async {
                     completion(.success(weatherList))
+                }
             } catch {
-                completion(.failure(.parsingError))
+                DispatchQueue.main.async {
+                    completion(.failure(.parsingError))
+                }
             }
         } .resume()
     }
 
     func getCity(text: String, completion: @escaping(Result<CityCodable, NetworkError>) -> Void) {
-        guard let url = URL(string: "https://api.openweathermap.org/geo/1.0/direct?q=\(text)&appid=\(ApiKeys.apiKey)") else { return }
+        guard let url = URL(string: "https://api.openweathermap.org/geo/1.0/direct?q=\(text)&appid=\(ApiKeys.apiKey)") else {
+            DispatchQueue.main.async {
+                completion(.failure(.invalidUrl))
+            }
+            return
+        }
         URLSession.shared.dataTask(with: url) { (data, response, error) in
             if error != nil {
-                completion(.failure(.serverError))
+                DispatchQueue.main.async {
+                    completion(.failure(.serverError))
+                }
+                return
+            }
+            if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode != 200 {
+                DispatchQueue.main.async {
+                    completion(.failure(.serverError))
+                }
+                return
             }
             guard let data else {
-                completion(.failure(.noData))
+                DispatchQueue.main.async {
+                    completion(.failure(.noData))
+                }
                 return
             }
             do {
                 let citiesCodable = try JSONDecoder().decode([CityCodable].self, from: data)
                 guard let cityCodable = citiesCodable.first else {
-                    completion(.failure(.cityNotFound))
+                    DispatchQueue.main.async {
+                        completion(.failure(.cityNotFound))
+                    }
                     return
                 }
-                completion(.success(cityCodable))
+                DispatchQueue.main.async {
+                    completion(.success(cityCodable))
+                }
             } catch {
-                completion(.failure(.parsingError))
+                DispatchQueue.main.async {
+                    completion(.failure(.parsingError))
+                }
             }
         } .resume()
     }
