@@ -16,7 +16,7 @@ final class WeatherViewModel {
     var isShowing25Days: Bool = false
     var onWeatherUpdated: (() -> Void)?
     var onError: (() -> Void)?
-
+    
     func loadWeather(for city: City) {
         self.city = city
         weather = coreDataManager.fetchWeather(for: city)

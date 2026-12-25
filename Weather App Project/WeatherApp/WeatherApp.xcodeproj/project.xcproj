@@ -26,10 +26,42 @@
       "children": [
         {
           "kind": "group",
+          "path": "Resources",
+          "children": [
+            { "path": "AlertHelper.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+            { "path": "Assets.xcassets", "target-membership": [ "WeatherApp/resources" ] },
+            { "path": "Info.plist" },
+            {
+              "kind": "variant-group",
+              "name": "LaunchScreen.storyboard",
+              "target-membership": [
+                "WeatherApp/resources",
+              ],
+              "children": [
+                {
+                  "path": "Base.lproj/LaunchScreen.storyboard",
+                },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Delegates",
+          "children": [
+            { "path": "AppDelegate.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+            { "path": "SceneDelegate.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Cells",
+          "children": [
+            { "path": "WeatherTableViewCell.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
           "path": "Cities flow",
           "children": [
             { "path": "CitiesTableViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
-            { "path": "CitiesViewModel.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
           ],
         }, {
           "kind": "group",
@@ -66,22 +98,7 @@
             { "path": "ApiKeys.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
           ],
         },
-        { "path": "AppDelegate.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
-        { "path": "Assets.xcassets", "target-membership": [ "WeatherApp/resources" ] },
-        { "path": "Info.plist" },
-        {
-          "kind": "variant-group",
-          "name": "LaunchScreen.storyboard",
-          "target-membership": [
-            "WeatherApp/resources",
-          ],
-          "children": [
-            {
-              "path": "Base.lproj/LaunchScreen.storyboard",
-            },
-          ],
-        },
-        { "path": "SceneDelegate.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+        { "path": "WeatherHeaderView.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
       ],
     }, {
       "kind": "group",
