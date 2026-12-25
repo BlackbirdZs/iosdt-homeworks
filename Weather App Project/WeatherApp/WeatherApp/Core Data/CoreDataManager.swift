@@ -13,10 +13,6 @@ final class CoreDataManager {
     var cities: [City] = []
     var citiesChangesBlock: (() -> Void)?
 
-    var viewContext: NSManagedObjectContext {
-        persistentContainer.viewContext
-    }
-
     lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "WeatherApp")
         container.loadPersistentStores(completionHandler: { _, error in
@@ -26,6 +22,10 @@ final class CoreDataManager {
         })
         return container
     }()
+    
+    var viewContext: NSManagedObjectContext {
+        persistentContainer.viewContext
+    }
 
     func saveCity(cityCodable: CityCodable) {
         let request: NSFetchRequest<City> = City.fetchRequest()
