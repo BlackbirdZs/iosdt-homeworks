@@ -47,12 +47,50 @@ class WeatherHeaderView: UIView {
 
         return iconImageView
     }()
+    
+    private lazy var windIconImageView: UIImageView = {
+        let windIconImageView = UIImageView()
+        windIconImageView.translatesAutoresizingMaskIntoConstraints = false
+        windIconImageView.contentMode = .scaleAspectFit
+        windIconImageView.image = UIImage(named: "iconWind")
+
+        return windIconImageView
+    }()
+    
+    private lazy var humidityIconImageView: UIImageView = {
+        let humidityIconImageView = UIImageView()
+        humidityIconImageView.translatesAutoresizingMaskIntoConstraints = false
+        humidityIconImageView.contentMode = .scaleAspectFit
+        humidityIconImageView.image = UIImage(named: "iconHumidity")
+        
+        return humidityIconImageView
+    }()
+    
+    private lazy var sunriseIconImageView: UIImageView = {
+        let sunriseIconImageView = UIImageView()
+        sunriseIconImageView.translatesAutoresizingMaskIntoConstraints = false
+        sunriseIconImageView.contentMode = .scaleAspectFit
+        sunriseIconImageView.image = UIImage(named: "iconSunrise")?.withRenderingMode(.alwaysTemplate)
+        sunriseIconImageView.tintColor = .yellow
+        
+        return sunriseIconImageView
+    }()
+    
+    private lazy var sunsetIconImageView: UIImageView = {
+        let sunsetIconImageView = UIImageView()
+        sunsetIconImageView.translatesAutoresizingMaskIntoConstraints = false
+        sunsetIconImageView.contentMode = .scaleAspectFit
+        sunsetIconImageView.image = UIImage(named: "iconSunset")?.withRenderingMode(.alwaysTemplate)
+        sunsetIconImageView.tintColor = .yellow
+
+        return sunsetIconImageView
+    }()
 
     private lazy var windLabel: UILabel = {
         let windLabel = UILabel()
         windLabel.translatesAutoresizingMaskIntoConstraints = false
         windLabel.textColor = .white
-        windLabel.font = UIFont.systemFont(ofSize: 10, weight: .bold)
+        windLabel.font = UIFont.systemFont(ofSize: 15, weight: .bold)
 
         return windLabel
     }()
@@ -61,7 +99,7 @@ class WeatherHeaderView: UIView {
         let humidityLabel = UILabel()
         humidityLabel.translatesAutoresizingMaskIntoConstraints = false
         humidityLabel.textColor = .white
-        humidityLabel.font = UIFont.systemFont(ofSize: 10, weight: .bold)
+        humidityLabel.font = UIFont.systemFont(ofSize: 15, weight: .bold)
 
         return humidityLabel
     }()
@@ -102,33 +140,57 @@ class WeatherHeaderView: UIView {
         addSubview(sunriseLabel)
         addSubview(sunsetLabel)
         addSubview(dateLabel)
+        addSubview(windIconImageView)
+        addSubview(humidityIconImageView)
+        addSubview(sunriseIconImageView)
+        addSubview(sunsetIconImageView)
     }
 
     func setupView() {
-        backgroundColor = .systemBlue
+        backgroundColor = .blue
     }
 
     func setupConstraints() {
         NSLayoutConstraint.activate([
             tempLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-            tempLabel.centerYAnchor.constraint(equalTo: topAnchor,constant: 70),
+            tempLabel.centerYAnchor.constraint(equalTo: topAnchor, constant: 70),
 
-            descriptionLabel.centerXAnchor.constraint(equalTo: tempLabel.centerXAnchor),
-            descriptionLabel.topAnchor.constraint(equalTo: tempLabel.bottomAnchor, constant: 10),
-
-            iconImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 35),
+            iconImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 100),
             iconImageView.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 15),
             iconImageView.widthAnchor.constraint(equalToConstant: 30),
             iconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
-
-            windLabel.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 10),
-            windLabel.topAnchor.constraint(equalTo: iconImageView.topAnchor),
-
-            humidityLabel.leadingAnchor.constraint(equalTo: windLabel.trailingAnchor, constant: 10),
-            humidityLabel.topAnchor.constraint(equalTo: iconImageView.topAnchor),
+            
+            windIconImageView.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 30),
+            windIconImageView.topAnchor.constraint(equalTo: iconImageView.topAnchor),
+            windIconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            windIconImageView.widthAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            
+            windLabel.leadingAnchor.constraint(equalTo: windIconImageView.trailingAnchor, constant: 5),
+            windLabel.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 20),
+            
+            humidityIconImageView.leadingAnchor.constraint(equalTo: windLabel.trailingAnchor, constant: 20),
+            humidityIconImageView.topAnchor.constraint(equalTo: iconImageView.topAnchor),
+            humidityIconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            humidityIconImageView.widthAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            
+            humidityLabel.leadingAnchor.constraint(equalTo: humidityIconImageView.trailingAnchor, constant: 5),
+            humidityLabel.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 20),
+            
+            descriptionLabel.centerXAnchor.constraint(equalTo: tempLabel.centerXAnchor),
+            descriptionLabel.topAnchor.constraint(equalTo: tempLabel.bottomAnchor, constant: 10),
+            
+            sunriseIconImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 25),
+            sunriseIconImageView.bottomAnchor.constraint(equalTo: sunriseLabel.topAnchor, constant: -5),
+            sunriseIconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            sunriseIconImageView.widthAnchor.constraint(equalTo: iconImageView.widthAnchor),
 
             sunriseLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
             sunriseLabel.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -30),
+            
+            sunsetIconImageView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -25),
+            sunsetIconImageView.bottomAnchor.constraint(equalTo: sunsetLabel.topAnchor, constant: -5),
+            sunsetIconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
+            sunsetIconImageView.widthAnchor.constraint(equalTo: iconImageView.widthAnchor),
 
             sunsetLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
             sunsetLabel.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -30),

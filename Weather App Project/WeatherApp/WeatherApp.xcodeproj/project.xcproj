@@ -55,6 +55,7 @@
           "path": "Cells",
           "children": [
             { "path": "WeatherTableViewCell.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+            { "path": "WeatherDayCell.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
           ],
         }, {
           "kind": "group",
