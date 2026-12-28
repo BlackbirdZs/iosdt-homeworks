@@ -29,7 +29,7 @@ final class CoreDataManager {
 
     func saveCity(cityCodable: CityCodable) {
         let request: NSFetchRequest<City> = City.fetchRequest()
-        request.predicate = NSPredicate(format: "name == %@ AND lat == %@ AND lon == %@", cityCodable.name, cityCodable.lat, cityCodable.lon)
+        request.predicate = NSPredicate(format: "name == %@ AND lat == %f AND lon == %f", cityCodable.name, cityCodable.lat, cityCodable.lon)
         let existingCity = try? viewContext.fetch(request)
 
         if let existingCity, !existingCity.isEmpty {

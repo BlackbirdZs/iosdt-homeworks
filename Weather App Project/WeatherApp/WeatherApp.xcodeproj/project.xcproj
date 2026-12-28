@@ -30,7 +30,6 @@
           "children": [
             { "path": "AlertHelper.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
             { "path": "Assets.xcassets", "target-membership": [ "WeatherApp/resources" ] },
-            { "path": "Info.plist" },
             {
               "kind": "variant-group",
               "name": "LaunchScreen.storyboard",
@@ -99,6 +98,7 @@
           ],
         },
         { "path": "WeatherHeaderView.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+        { "path": "Info.plist" },
       ],
     }, {
       "kind": "group",
@@ -131,7 +131,7 @@
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
-        "GENERATE_INFOPLIST_FILE": "YES",
+        "GENERATE_INFOPLIST_FILE": "NO",
         "INFOPLIST_FILE": "WeatherApp/Info.plist",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
