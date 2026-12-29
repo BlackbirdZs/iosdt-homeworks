@@ -38,15 +38,15 @@ final class WeatherTableViewController: UITableViewController {
         viewModel.onError = { [weak self] in
             self?.showAlert()
         }
-
         if let city = CoreDataManager.shared.fetchCities().first {
             viewModel.loadWeather(for: city)
+        } else {
+            viewModel.addCity(text: "Москва")
         }
-        viewModel.addCity(text: "Харьков")
     }
 
     func registerCell() {
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "reuseIdentifier")
+        tableView.register(WeatherDayCell.self, forCellReuseIdentifier: "reuseIdentifier")
     }
 
     // MARK: - Table view data source
@@ -62,10 +62,9 @@ final class WeatherTableViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "reuseIdentifier", for: indexPath)
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "reuseIdentifier", for: indexPath) as? WeatherDayCell else { fatalError("Could not dequeue cell") }
         if let weather = viewModel.weatherForDay(at: indexPath.row) {
-            cell.textLabel?.text = "\(Int(weather.tempMin))° - \(Int(weather.tempMax))°"
-            cell.detailTextLabel?.text = weather.weatherDescription
+            cell.configure(with: weather)
         }
         return cell
     }

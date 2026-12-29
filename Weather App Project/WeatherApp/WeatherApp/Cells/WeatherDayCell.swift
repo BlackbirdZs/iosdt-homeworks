@@ -101,7 +101,7 @@ final class WeatherDayCell: UITableViewCell {
 
             iconImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 5),
             iconImageView.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 5),
-            iconImageView.widthAnchor.constraint(equalToConstant: 30),
+            iconImageView.widthAnchor.constraint(equalToConstant: 25),
             iconImageView.heightAnchor.constraint(equalTo: iconImageView.widthAnchor),
 
             humidityPercentageLabel.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 5),
@@ -118,19 +118,33 @@ final class WeatherDayCell: UITableViewCell {
         ])
     }
 
-    func configure(with weather: Weather) {
-        if let date = weather.date {
-            dateLabel.text = formatDate(date)
-        }
-        descriptionLabel.text = weather.weatherDescription
-        humidityPercentageLabel.text = "\(weather.humidity)%"
-        temperatureLabel.text = "\(Int(weather.temp))°"
+    func configure(with day: DayForecast) {
+        dateLabel.text = formatDate(day.date)
+        descriptionLabel.text = day.description
+        humidityPercentageLabel.text = "\(Int(day.pop * 100))%"
+        temperatureLabel.text = "\(Int(day.tempMin))° - \(Int(day.tempMax))°"
+        iconImageView.image = icon(for: day.icon)
     }
 
     private func formatDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "d MMM"
+        formatter.dateFormat = "dd/MM"
         formatter.locale = Locale(identifier: "ru_RU")
         return formatter.string(from: date)
+    }
+    
+    private func icon(for code: String) -> UIImage? {
+        switch code {
+        case "01d": return UIImage(systemName: "sun.max.fill")
+        case "01n": return UIImage(systemName: "moon.fill")
+        case "02d": return UIImage(systemName: "cloud.sun.fill")
+        case "02n": return UIImage(systemName: "cloud.moon.fill")
+        case "03d", "03n", "04d", "04n": return UIImage(systemName: "cloud.fill")
+        case "09d", "09n", "10d", "10n": return UIImage(systemName: "cloud.rain.fill")
+        case "11d", "11n" : return UIImage(systemName: "cloud.bolt.rain.fill")
+        case "13d", "13n" : return UIImage(systemName: "cloud.snow.fill")
+        case "50d", "50n" : return UIImage(systemName: "cloud.fog.fill")
+        default: return UIImage(systemName: "cloud.fill")
+        }
     }
 }

@@ -16,10 +16,12 @@ final class WeatherViewModel {
     var isShowing25Days: Bool = false
     var onWeatherUpdated: (() -> Void)?
     var onError: (() -> Void)?
-    
+    var dayForecasts: [DayForecast] = []
+
     func loadWeather(for city: City) {
         self.city = city
         weather = coreDataManager.fetchWeather(for: city)
+        dayForecasts = groupedByDay(weather: weather)
         onWeatherUpdated?()
         networkManager.getWeather(lon: city.lon, lat: city.lat, completion: { [weak self]
             result in guard let self else { return }
@@ -28,6 +30,7 @@ final class WeatherViewModel {
                     self.weatherList = weatherList
                     self.coreDataManager.saveWeatherList(weatherList, for: city)
                     self.weather = self.coreDataManager.fetchWeather(for: city)
+                    self.dayForecasts = self.groupedByDay(weather: self.weather)
                     self.onWeatherUpdated?()
                 case .failure:
                     self.onError?()
@@ -61,12 +64,27 @@ final class WeatherViewModel {
     }
 
     func numberOfDays() -> Int {
-        return isShowing25Days ? 25 : 7
+        return min(isShowing25Days ? 25 : 7, dayForecasts.count)
     }
 
-    //fix later
-    func weatherForDay(at index: Int) -> Weather? {
-        guard index >= 0, index < weather.count else { return nil }
-        return weather[index]
+    func weatherForDay(at index: Int) -> DayForecast? {
+        guard index >= 0, index < dayForecasts.count else { return nil }
+        return dayForecasts[index]
+    }
+
+    func groupedByDay(weather: [Weather]) -> [DayForecast] {
+        let grouped = Dictionary(grouping: weather) { item in
+            Calendar.current.startOfDay(for: item.date ?? Date())
+        }
+        return grouped.map { day, items in
+            DayForecast(
+                date: day,
+                tempMin: items.map(\.tempMin).min() ?? 0,
+                tempMax: items.map(\.tempMax).max() ?? 0,
+                description: items.first?.weatherDescription ?? "",
+                icon: items.first?.weatherIcon ?? "",
+                pop: items.map(\.pop).max() ?? 0
+            )
+        }.sorted(by: { $0.date < $1.date })
     }
 }

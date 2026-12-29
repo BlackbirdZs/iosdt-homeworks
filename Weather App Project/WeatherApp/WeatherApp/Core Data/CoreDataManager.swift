@@ -57,7 +57,7 @@ final class CoreDataManager {
         viewContext.delete(city)
         try? viewContext.save()
     }
-
+    
     func setSelectedCity(_ city: City) {
         let request: NSFetchRequest<City> = City.fetchRequest()
         let cities = (try? viewContext.fetch(request)) ?? []
@@ -90,8 +90,8 @@ final class CoreDataManager {
             weather.weatherDescription = list.weather.first?.description ?? ""
             weather.weatherIcon = list.weather.first?.icon ?? ""
             weather.weatherMain = list.weather.first?.main ?? ""
-            weather.city = city
-
+            let cityInContext = viewContext.object(with: city.objectID) as! City
+            weather.city = cityInContext
         }
         do {
             city.country = weatherList.city.country

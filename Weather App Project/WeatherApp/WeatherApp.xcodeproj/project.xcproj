@@ -69,6 +69,7 @@
           "children": [
             { "path": "WeatherTableViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
             { "path": "WeatherViewModel.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+            { "path": "DayForecast.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
           ],
         }, {
           "kind": "group",
