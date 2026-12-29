@@ -26,6 +26,30 @@
       "children": [
         {
           "kind": "group",
+          "path": "ForecastDetailsFlow",
+          "children": [
+            { "path": "ForecastDetailsTableViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "WeatherDetailsFlow",
+          "children": [
+            { "path": "WeaatherDetailsTableViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "GeoLocationFlow",
+          "children": [
+            { "path": "GeoLocationViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Settings flow",
+          "children": [
+            { "path": "SettingsViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
           "path": "Resources",
           "children": [
             { "path": "AlertHelper.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
@@ -67,6 +91,7 @@
           "kind": "group",
           "path": "Weather flow",
           "children": [
+            { "path": "WeatherHeaderView.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
             { "path": "WeatherTableViewController.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
             { "path": "WeatherViewModel.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
             { "path": "DayForecast.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
@@ -99,7 +124,6 @@
             { "path": "ApiKeys.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
           ],
         },
-        { "path": "WeatherHeaderView.swift", "target-membership": [ "WeatherApp/compile-sources" ] },
         { "path": "Info.plist" },
       ],
     }, {

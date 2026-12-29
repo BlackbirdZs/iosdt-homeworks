@@ -15,11 +15,57 @@ final class WeatherTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
+        addSubviews()
         registerCell()
+        setupConstraints()
     }
 
     func showAlert() {
         AlertHelper.shared.showAlert(message: "random text", from: self)
+    }
+
+    private lazy var settingsButton: UIButton = {
+        let settingsButton = UIButton()
+        settingsButton.translatesAutoresizingMaskIntoConstraints = false
+        settingsButton.setImage(UIImage(systemName: "gearshape.fill"), for: .normal)
+        settingsButton.addTarget(self, action: #selector(settingsButtonTapped), for: .touchUpInside)
+        
+        return settingsButton
+    }()
+    
+    @objc func settingsButtonTapped() {
+        let settingsVc = SettingsViewController()
+        navigationController?.pushViewController(settingsVc, animated: true)
+    }
+    
+    private lazy var locationButton: UIButton = {
+        let locationButton = UIButton()
+        locationButton.translatesAutoresizingMaskIntoConstraints = false
+        locationButton.setImage(UIImage(systemName: "location.fill"), for: .normal)
+        locationButton.addTarget(self, action: #selector(locationButtonTapped), for: .touchUpInside)
+        
+        return locationButton
+    }()
+    
+    @objc func locationButtonTapped() {
+        let locationVc = GeoLocationViewController()
+        navigationController?.pushViewController(locationVc, animated: true)
+    }
+    
+    private lazy var weatherDeatilsButton: UIButton = {
+        let weatherDeatilsButton = UIButton()
+        weatherDeatilsButton.translatesAutoresizingMaskIntoConstraints = false
+        weatherDeatilsButton.setTitle("Подробнее на 24 часа", for: .normal)
+        weatherDeatilsButton.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .regular)
+        weatherDeatilsButton.setTitleColor(UIColor.white, for: .normal)
+        weatherDeatilsButton.backgroundColor = .clear
+        weatherDeatilsButton.addTarget(self, action: #selector(weatherDetailsButtonTapped), for: .touchUpInside)
+        return weatherDeatilsButton
+    }()
+    
+    @objc func weatherDetailsButtonTapped() {
+        let weatherDetailsVc = WeatherDetailsTableViewController()
+        navigationController?.pushViewController(weatherDetailsVc, animated: true)
     }
 
     func setupView() {
@@ -34,7 +80,6 @@ final class WeatherTableViewController: UITableViewController {
             }
             self.tableView.reloadData()
         }
-
         viewModel.onError = { [weak self] in
             self?.showAlert()
         }
@@ -43,6 +88,29 @@ final class WeatherTableViewController: UITableViewController {
         } else {
             viewModel.addCity(text: "Москва")
         }
+    }
+
+    func addSubviews() {
+        view.addSubview(settingsButton)
+        view.addSubview(locationButton)
+        view.addSubview(weatherDeatilsButton)
+    }
+
+    func setupConstraints() {
+        let safeArea = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            settingsButton.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 15),
+            settingsButton.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 10),
+            
+            locationButton.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -15),
+            locationButton.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 10),
+    
+            weatherDeatilsButton.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 5),
+            weatherDeatilsButton.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
+            weatherDeatilsButton.heightAnchor.constraint(equalToConstant: 50),
+            weatherDeatilsButton.widthAnchor.constraint(equalToConstant: 200),
+        ]
+        )
     }
 
     func registerCell() {
