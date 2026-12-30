@@ -19,11 +19,19 @@ final class WeatherTableViewController: UITableViewController {
         registerCell()
         setupConstraints()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if let weather = viewModel.weather.first, let city = viewModel.city {
+            headerView.configure(with: weather, city: city)
+        }
+        tableView.reloadData()
+    }
 
     func showAlert() {
         AlertHelper.shared.showAlert(message: "random text", from: self)
     }
-
+    
     private lazy var settingsButton: UIButton = {
         let settingsButton = UIButton()
         settingsButton.translatesAutoresizingMaskIntoConstraints = false

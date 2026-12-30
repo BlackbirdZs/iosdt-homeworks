@@ -8,7 +8,6 @@
 import UIKit
 
 class SettingsViewController: UIViewController {
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -27,7 +26,6 @@ class SettingsViewController: UIViewController {
         settingsCard.translatesAutoresizingMaskIntoConstraints = false
         settingsCard.backgroundColor = .systemBackground
         settingsCard.layer.cornerRadius = 10
-        
         return settingsCard
     }()
 
@@ -36,7 +34,6 @@ class SettingsViewController: UIViewController {
         settingsNameLabel.translatesAutoresizingMaskIntoConstraints = false
         settingsNameLabel.text = "Настройки"
         settingsNameLabel.font = .monospacedSystemFont(ofSize: 20, weight: .bold)
-
         return settingsNameLabel
     }()
 
@@ -44,10 +41,9 @@ class SettingsViewController: UIViewController {
         let tempLabel = UILabel()
         tempLabel.translatesAutoresizingMaskIntoConstraints = false
         tempLabel.text = "Температура"
-        
         return tempLabel
     }()
-    
+
     private lazy var tempControl: UISegmentedControl = {
         let tempControl = UISegmentedControl(items: ["C", "F"])
         tempControl.translatesAutoresizingMaskIntoConstraints = false
@@ -57,7 +53,7 @@ class SettingsViewController: UIViewController {
         tempControl.addTarget(self, action: #selector(setTemp), for: .valueChanged)
         return tempControl
     }()
-    
+
     @objc func setTemp() {
         let tempValue = tempControl.selectedSegmentIndex == 0 ? "C" : "F"
         UserDefaults.standard.set(tempValue, forKey: "temperatureUnit")
@@ -67,12 +63,9 @@ class SettingsViewController: UIViewController {
         let windSpeedLabel = UILabel()
         windSpeedLabel.translatesAutoresizingMaskIntoConstraints = false
         windSpeedLabel.text = "Скорость ветра"
-        
-        
         return windSpeedLabel
     }()
-    
-    
+
     private lazy var windFormatControl: UISegmentedControl = {
         let windFormatControl = UISegmentedControl(items: ["Mi", "Km"])
         windFormatControl.translatesAutoresizingMaskIntoConstraints = false
@@ -80,10 +73,9 @@ class SettingsViewController: UIViewController {
         let wind = UserDefaults.standard.string(forKey: "windUnit") ?? "Mi"
         windFormatControl.selectedSegmentIndex = (wind == "Mi") ? 0 : 1
         windFormatControl.addTarget(self, action: #selector(setWind), for: .valueChanged)
-
         return windFormatControl
     }()
-    
+
     @objc func setWind() {
         let windValue = windFormatControl.selectedSegmentIndex == 0 ? "Mi" : "Km"
         UserDefaults.standard.set(windValue, forKey: "windUnit")
@@ -93,10 +85,9 @@ class SettingsViewController: UIViewController {
         let timeFormatLabel = UILabel()
         timeFormatLabel.translatesAutoresizingMaskIntoConstraints = false
         timeFormatLabel.text = "Формат времени"
-        
         return timeFormatLabel
     }()
-    
+
     private lazy var timeFormatControl: UISegmentedControl = {
         let timeFormatControl = UISegmentedControl(items: ["12", "24"])
         timeFormatControl.translatesAutoresizingMaskIntoConstraints = false
@@ -104,10 +95,9 @@ class SettingsViewController: UIViewController {
         let timeFormat = UserDefaults.standard.string(forKey: "timeFormat") ?? "12"
         timeFormatControl.selectedSegmentIndex = (timeFormat == "12") ? 0 : 1
         timeFormatControl.addTarget(self, action: #selector(setTimeFormat), for: .valueChanged)
-        
         return timeFormatControl
     }()
-    
+
     @objc func setTimeFormat() {
         let timeValue = timeFormatControl.selectedSegmentIndex == 0 ? "12" : "24"
         UserDefaults.standard.set(timeValue, forKey: "timeFormat")
@@ -117,10 +107,9 @@ class SettingsViewController: UIViewController {
         let notificationsLabel = UILabel()
         notificationsLabel.translatesAutoresizingMaskIntoConstraints = false
         notificationsLabel.text = "Уведомления"
-        
         return notificationsLabel
     }()
-    
+
     private lazy var notificationsControl: UISegmentedControl = {
         let notificationsControl = UISegmentedControl(items: ["On", "Off"])
         notificationsControl.translatesAutoresizingMaskIntoConstraints = false
@@ -128,7 +117,6 @@ class SettingsViewController: UIViewController {
         let notification = UserDefaults.standard.string(forKey: "notification") ?? "On"
         notificationsControl.selectedSegmentIndex = (notification == "On") ? 0 : 1
         notificationsControl.addTarget(self, action: #selector(setNotifications), for: .valueChanged)
-        
         return notificationsControl
     }()
 
@@ -138,17 +126,16 @@ class SettingsViewController: UIViewController {
     }
 
     private lazy var setButton: UIButton = {
-    let setButton = UIButton()
+        let setButton = UIButton()
         setButton.translatesAutoresizingMaskIntoConstraints = false
         setButton.addTarget(self, action: #selector(setButtonTapped), for: .touchUpInside)
         setButton.setTitle("Установить", for: .normal)
         setButton.setTitleColor(UIColor.white, for: .normal)
         setButton.layer.cornerRadius = 10
         setButton.backgroundColor = .orange
-        
         return setButton
     }()
-    
+
     @objc func setButtonTapped() {
         navigationController?.popViewController(animated: true)
     }
@@ -169,7 +156,6 @@ class SettingsViewController: UIViewController {
 
     func setupConstraints() {
         NSLayoutConstraint.activate([
-
             settingsCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             settingsCard.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             settingsCard.heightAnchor.constraint(equalToConstant: 400),
@@ -177,31 +163,31 @@ class SettingsViewController: UIViewController {
 
             settingsNameLabel.topAnchor.constraint(equalTo: settingsCard.topAnchor, constant: 25),
             settingsNameLabel.leadingAnchor.constraint(equalTo: settingsCard.leadingAnchor, constant: 20),
-            
+
             tempLabel.topAnchor.constraint(equalTo: settingsNameLabel.bottomAnchor, constant: 20),
             tempLabel.leadingAnchor.constraint(equalTo: settingsNameLabel.leadingAnchor),
-            
+
             tempControl.topAnchor.constraint(equalTo: tempLabel.topAnchor),
             tempControl.trailingAnchor.constraint(equalTo: settingsCard.trailingAnchor, constant: -15),
-            
+
             windSpeedLabel.topAnchor.constraint(equalTo: tempLabel.bottomAnchor, constant: 40),
             windSpeedLabel.leadingAnchor.constraint(equalTo: settingsNameLabel.leadingAnchor),
-            
+
             windFormatControl.topAnchor.constraint(equalTo: windSpeedLabel.topAnchor),
             windFormatControl.trailingAnchor.constraint(equalTo: tempControl.trailingAnchor),
-            
+
             timeFormatLabel.topAnchor.constraint(equalTo: windSpeedLabel.bottomAnchor, constant: 40),
             timeFormatLabel.leadingAnchor.constraint(equalTo: settingsNameLabel.leadingAnchor),
-            
+
             timeFormatControl.topAnchor.constraint(equalTo: timeFormatLabel.topAnchor),
             timeFormatControl.trailingAnchor.constraint(equalTo: tempControl.trailingAnchor),
-            
+
             notificationsLabel.topAnchor.constraint(equalTo: timeFormatLabel.bottomAnchor, constant: 40),
             notificationsLabel.leadingAnchor.constraint(equalTo: settingsNameLabel.leadingAnchor),
-            
+
             notificationsControl.topAnchor.constraint(equalTo: notificationsLabel.topAnchor),
-            notificationsControl.trailingAnchor.constraint(equalTo: tempControl.leadingAnchor),
-            
+            notificationsControl.trailingAnchor.constraint(equalTo: tempControl.trailingAnchor),
+
             setButton.centerXAnchor.constraint(equalTo: settingsCard.centerXAnchor),
             setButton.bottomAnchor.constraint(equalTo: settingsCard.bottomAnchor, constant: -20),
             setButton.heightAnchor.constraint(equalToConstant: 50),

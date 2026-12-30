@@ -201,9 +201,14 @@ class WeatherHeaderView: UIView {
     }
 
     func configure(with weather: Weather, city: City) {
-        tempLabel.text = "\(Int(weather.temp))°"
+        let windUnit = UserDefaults.standard.string(forKey: "windUnit") ?? "Km"
+        let wind = windUnit == "Mi" ? weather.windSpeed * 2.23694 : weather.windSpeed
+        let tempUnit = UserDefaults.standard.string(forKey: "temperatureUnit") ?? "C"
+        let isF = tempUnit == "F"
+        let temp = isF ? weather.temp * 9/5 + 32 : weather.temp
+        tempLabel.text = "\(Int(temp))°"
         descriptionLabel.text = weather.weatherDescription
-        windLabel.text = "\(Int(weather.windSpeed)) м/с"
+        windLabel.text = "\(Int(wind)) \(windUnit == "Mi" ? "ми/ч" : "м/с")"
         humidityLabel.text = "\(weather.humidity)%"
         sunriseLabel.text = formatTime(city.sunrise)
         sunsetLabel.text = formatTime(city.sunset)
@@ -213,16 +218,18 @@ class WeatherHeaderView: UIView {
     }
 
     private func formatDate(_ date: Date) -> String {
+        let timeFormat = UserDefaults.standard.string(forKey: "timeFormat") ?? "12"
         let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm, EE d MMMM"
+        formatter.dateFormat = timeFormat == "24" ? "HH:mm, EE d MMMM" : "hh:mm a, EE d MMMM"
         formatter.locale = Locale(identifier: "ru_RU")
         return formatter.string(from: date)
     }
 
     private func formatTime(_ timeStamp: Int64) -> String {
+        let timeFormat = UserDefaults.standard.string(forKey: "timeFormat") ?? "12"
         let date = Date(timeIntervalSince1970: TimeInterval(timeStamp))
         let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
+        formatter.dateFormat = timeFormat == "24" ? "HH:mm" : "hh:mm a"
         formatter.locale = Locale(identifier: "ru_RU")
         return formatter.string(from: date)
     }

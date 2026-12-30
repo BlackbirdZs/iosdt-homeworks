@@ -119,10 +119,14 @@ final class WeatherDayCell: UITableViewCell {
     }
 
     func configure(with day: DayForecast) {
+        let tempUnit = UserDefaults.standard.string(forKey: "temperatureUnit") ?? "C"
+        let isF = tempUnit == "F"
+        let tempMin = isF ? day.tempMin * 9/5 + 32 : day.tempMin
+        let tempMax = isF ? day.tempMax * 9/5 + 32 : day.tempMax
         dateLabel.text = formatDate(day.date)
         descriptionLabel.text = day.description
         humidityPercentageLabel.text = "\(Int(day.pop * 100))%"
-        temperatureLabel.text = "\(Int(day.tempMin))° - \(Int(day.tempMax))°"
+        temperatureLabel.text = "\(Int(tempMin))° - \(Int(tempMax))°"
         iconImageView.image = icon(for: day.icon)
     }
 
@@ -132,7 +136,7 @@ final class WeatherDayCell: UITableViewCell {
         formatter.locale = Locale(identifier: "ru_RU")
         return formatter.string(from: date)
     }
-    
+
     private func icon(for code: String) -> UIImage? {
         switch code {
         case "01d": return UIImage(systemName: "sun.max.fill")
@@ -141,9 +145,9 @@ final class WeatherDayCell: UITableViewCell {
         case "02n": return UIImage(systemName: "cloud.moon.fill")
         case "03d", "03n", "04d", "04n": return UIImage(systemName: "cloud.fill")
         case "09d", "09n", "10d", "10n": return UIImage(systemName: "cloud.rain.fill")
-        case "11d", "11n" : return UIImage(systemName: "cloud.bolt.rain.fill")
-        case "13d", "13n" : return UIImage(systemName: "cloud.snow.fill")
-        case "50d", "50n" : return UIImage(systemName: "cloud.fog.fill")
+        case "11d", "11n": return UIImage(systemName: "cloud.bolt.rain.fill")
+        case "13d", "13n": return UIImage(systemName: "cloud.snow.fill")
+        case "50d", "50n": return UIImage(systemName: "cloud.fog.fill")
         default: return UIImage(systemName: "cloud.fill")
         }
     }
